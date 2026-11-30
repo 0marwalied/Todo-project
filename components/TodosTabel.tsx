@@ -9,8 +9,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { ITodo } from "@/types";
-import { Badge } from "@/components/ui/badge";
-import TodosTableActions from "./TodosTableActions";
+import TodoRow from "./TodoRow";
 
 const TodosTabel = ({ todos }: { todos: ITodo[] }) => {
   return (
@@ -26,42 +25,7 @@ const TodosTabel = ({ todos }: { todos: ITodo[] }) => {
       </TableHeader>
       <TableBody>
         {todos.map((todo) => (
-          <TableRow key={todo.id}>
-            {/* max-w on a <td> is ignored, so truncate an inner block instead. */}
-            <TableCell className="font-medium">
-              <p className="max-w-60 truncate" title={todo.title}>
-                {todo.title}
-              </p>
-            </TableCell>
-            <TableCell>
-              {todo.body?.trim() ? (
-                <p className="max-w-sm truncate" title={todo.body}>
-                  {todo.body}
-                </p>
-              ) : (
-                <span className="text-muted-foreground italic">
-                  No description
-                </span>
-              )}
-            </TableCell>
-            <TableCell>
-              {todo.completed ? (
-                <Badge className="p-3 flex justify-center items-center">
-                  Completed
-                </Badge>
-              ) : (
-                <Badge
-                  className="p-3 flex justify-center items-center"
-                  variant="secondary"
-                >
-                  Uncompleted
-                </Badge>
-              )}
-            </TableCell>
-            <TableCell className="flex justify-end space-x-2">
-              <TodosTableActions todo={todo} />
-            </TableCell>
-          </TableRow>
+          <TodoRow key={todo.id} todo={todo} />
         ))}
       </TableBody>
       <TableFooter>
