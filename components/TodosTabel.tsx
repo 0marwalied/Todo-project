@@ -27,9 +27,18 @@ const TodosTabel = ({ todos }: { todos: ITodo[] }) => {
       <TableBody>
         {todos.map((todo) => (
           <TableRow key={todo.id}>
-            <TableCell className="font-medium">{todo.title}</TableCell>
+            {/* max-w on a <td> is ignored, so truncate an inner block instead. */}
+            <TableCell className="font-medium">
+              <p className="max-w-60 truncate" title={todo.title}>
+                {todo.title}
+              </p>
+            </TableCell>
             <TableCell>
-              {todo.body?.trim() || (
+              {todo.body?.trim() ? (
+                <p className="max-w-sm truncate" title={todo.body}>
+                  {todo.body}
+                </p>
+              ) : (
                 <span className="text-muted-foreground italic">
                   No description
                 </span>

@@ -28,7 +28,7 @@ import {
 } from "@/components/ui/card";
 import { toast } from "sonner";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { todoFormSchema, type TodoFormValues } from "@/schema";
+import { BODY_MAX, todoFormSchema, type TodoFormValues } from "@/schema";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -130,7 +130,7 @@ const AddTodoForm = () => {
                           />
                           <InputGroupAddon align="block-end">
                             <InputGroupText className="tabular-nums">
-                              {field.value?.length || 0}/80 characters
+                              {field.value?.length || 0}/{BODY_MAX} characters
                             </InputGroupText>
                           </InputGroupAddon>
                         </InputGroup>
