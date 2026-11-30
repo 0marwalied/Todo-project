@@ -1,7 +1,6 @@
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableFooter,
   TableHead,
@@ -15,7 +14,6 @@ import TodoRow from "./TodoRow";
 const TodosTable = ({ todos }: { todos: ITodo[] }) => {
   return (
     <Table className="max-sm:block">
-      <TableCaption>A list of your todos.</TableCaption>
       <TableHeader className="max-sm:hidden">
         <TableRow>
           <TableHead>Title</TableHead>
