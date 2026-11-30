@@ -1,17 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { Check } from "lucide-react";
+import { Check, Undo2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { updateTodo } from "@/actions/todos.actions";
+import { toDateInput } from "@/lib/utils";
 import { ITodo } from "@/types";
 import Spinner from "./Spinner";
 
-const CompleteTodoButton = ({ todo }: { todo: ITodo }) => {
+const ToggleTodoButton = ({ todo }: { todo: ITodo }) => {
   const [isLoading, setIsLoading] = useState(false);
+  const completed = !todo.completed;
+  const label = completed ? "Mark as completed" : "Mark as uncompleted";
 
-  async function handleComplete() {
+  async function handleToggle() {
     setIsLoading(true);
     try {
       // ponytail: resends title/body as shown on this page, so an edit made
@@ -19,11 +22,14 @@ const CompleteTodoButton = ({ todo }: { todo: ITodo }) => {
       await updateTodo(todo.id, {
         title: todo.title,
         body: todo.body ?? undefined,
-        completed: true,
+        dueDate: toDateInput(todo.dueDate),
+        completed,
       });
-      toast.success("Todo completed.");
+      toast.success(
+        completed ? "Todo completed." : "Todo moved back to uncompleted.",
+      );
     } catch {
-      toast.error("Couldn't complete the todo. Please try again.");
+      toast.error("Couldn't update the todo. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -33,14 +39,20 @@ const CompleteTodoButton = ({ todo }: { todo: ITodo }) => {
     <Button
       size="icon"
       variant="outline"
-      aria-label="Mark as completed"
-      title="Mark as completed"
-      onClick={handleComplete}
+      aria-label={label}
+      title={label}
+      onClick={handleToggle}
       disabled={isLoading}
     >
-      {isLoading ? <Spinner /> : <Check size={16} />}
+      {isLoading ? (
+        <Spinner />
+      ) : completed ? (
+        <Check size={16} />
+      ) : (
+        <Undo2 size={16} />
+      )}
     </Button>
   );
 };
 
-export default CompleteTodoButton;
+export default ToggleTodoButton;

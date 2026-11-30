@@ -3,6 +3,7 @@ import {
   InputGroup,
   InputGroupAddon,
   InputGroupText,
+  InputGroupInput,
   InputGroupTextarea,
 } from "@/components/ui/input-group";
 import {
@@ -28,7 +29,12 @@ import {
 } from "@/components/ui/card";
 import { toast } from "sonner";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { BODY_MAX, todoFormSchema, type TodoFormValues } from "@/schema";
+import {
+  BODY_MAX,
+  TITLE_MAX,
+  todoFormSchema,
+  type TodoFormValues,
+} from "@/schema";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -46,6 +52,7 @@ const AddTodoForm = () => {
     defaultValues: {
       title: "",
       body: "",
+      dueDate: "",
       completed: false,
     },
   });
@@ -98,13 +105,21 @@ const AddTodoForm = () => {
                     render={({ field, fieldState }) => (
                       <Field data-invalid={fieldState.invalid}>
                         <FieldLabel htmlFor="todo-form-title">Title</FieldLabel>
-                        <Input
-                          {...field}
-                          id="todo-form-title"
-                          aria-invalid={fieldState.invalid}
-                          placeholder="Buy groceries"
-                          autoComplete="off"
-                        />
+                        <InputGroup>
+                          <InputGroupInput
+                            {...field}
+                            id="todo-form-title"
+                            aria-invalid={fieldState.invalid}
+                            placeholder="Buy groceries"
+                            autoComplete="off"
+                            maxLength={TITLE_MAX}
+                          />
+                          <InputGroupAddon align="inline-end">
+                            <InputGroupText className="tabular-nums">
+                              {field.value.length}/{TITLE_MAX}
+                            </InputGroupText>
+                          </InputGroupAddon>
+                        </InputGroup>
                         {fieldState.invalid && (
                           <FieldError errors={[fieldState.error]} />
                         )}
@@ -125,6 +140,7 @@ const AddTodoForm = () => {
                             id="todo-form-body"
                             placeholder="Milk, eggs, bread"
                             rows={6}
+                            maxLength={BODY_MAX}
                             className="min-h-24 resize-none"
                             aria-invalid={fieldState.invalid}
                           />
@@ -137,6 +153,26 @@ const AddTodoForm = () => {
                         <FieldDescription>
                           Any extra details about the task.
                         </FieldDescription>
+                        {fieldState.invalid && (
+                          <FieldError errors={[fieldState.error]} />
+                        )}
+                      </Field>
+                    )}
+                  />
+                  <Controller
+                    name="dueDate"
+                    control={form.control}
+                    render={({ field, fieldState }) => (
+                      <Field data-invalid={fieldState.invalid}>
+                        <FieldLabel htmlFor="todo-form-due-date">
+                          Due date (optional)
+                        </FieldLabel>
+                        <Input
+                          {...field}
+                          type="date"
+                          id="todo-form-due-date"
+                          aria-invalid={fieldState.invalid}
+                        />
                         {fieldState.invalid && (
                           <FieldError errors={[fieldState.error]} />
                         )}

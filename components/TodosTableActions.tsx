@@ -1,4 +1,4 @@
-import CompleteTodoButton from "./CompleteTodoButton";
+import ToggleTodoButton from "./ToggleTodoButton";
 import EditTodoForm from "./EditTodoForm";
 import DeleteTodoDialog from "./DeleteTodoDialog";
 import { ITodo } from "@/types";
@@ -6,7 +6,7 @@ import { ITodo } from "@/types";
 const TodosTableActions = ({ todo }: { todo: ITodo }) => {
   return (
     <>
-      {!todo.completed && <CompleteTodoButton todo={todo} />}
+      <ToggleTodoButton todo={todo} />
       <EditTodoForm todo={todo} />
       <DeleteTodoDialog todo={todo} />
     </>

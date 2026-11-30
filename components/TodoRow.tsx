@@ -11,13 +11,17 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
-import { CalendarDays, Circle, CircleCheck } from "lucide-react";
+import { CalendarClock, CalendarDays, Circle, CircleCheck } from "lucide-react";
+import { cn, formatDueDate, isOverdue } from "@/lib/utils";
 import { ITodo } from "@/types";
 import TodosTableActions from "./TodosTableActions";
 
 const TodoRow = ({ todo }: { todo: ITodo }) => {
   const [open, setOpen] = useState(false);
   const body = todo.body?.trim();
+  // ponytail: the server (UTC) and the browser can disagree on "today" near
+  // midnight, giving one hydration warning then. Compute after mount if it matters.
+  const overdue = !todo.completed && !!todo.dueDate && isOverdue(todo.dueDate);
   const noDescription = (
     <span className="text-muted-foreground italic">No description</span>
   );
@@ -32,9 +36,10 @@ const TodoRow = ({ todo }: { todo: ITodo }) => {
 
   return (
     <>
+      {/* Below `sm` each row becomes a card: cells stack inside a bordered box. */}
       <TableRow
         tabIndex={0}
-        className="cursor-pointer"
+        className="cursor-pointer max-sm:flex max-sm:flex-col max-sm:gap-2 max-sm:rounded-lg max-sm:border! max-sm:p-3"
         onClick={() => setOpen(true)}
         onKeyDown={(e) => {
           // Only the row itself: Enter inside a button or form must not open it.
@@ -42,25 +47,36 @@ const TodoRow = ({ todo }: { todo: ITodo }) => {
         }}
       >
         {/* max-w on a <td> is ignored, so truncate an inner block instead. */}
-        <TableCell className="font-medium">
-          <p className="max-w-60 truncate" title={todo.title}>
+        <TableCell className="font-medium max-sm:p-0">
+          <p className="max-w-60 truncate max-sm:max-w-full" title={todo.title}>
             {todo.title}
           </p>
         </TableCell>
-        <TableCell>
+        <TableCell className="max-sm:p-0">
           {body ? (
-            <p className="max-w-sm truncate" title={body}>
+            <p className="max-w-sm truncate max-sm:max-w-full" title={body}>
               {body}
             </p>
           ) : (
             noDescription
           )}
         </TableCell>
-        <TableCell>{status}</TableCell>
+        <TableCell className={cn("max-sm:p-0", !todo.dueDate && "max-sm:hidden")}>
+          {todo.dueDate ? (
+            <span className={cn(overdue && "font-medium text-destructive")}>
+              <span className="sm:hidden">Due </span>
+              {formatDueDate(todo.dueDate)}
+              {overdue && <span className="sr-only"> (overdue)</span>}
+            </span>
+          ) : (
+            <span className="text-muted-foreground">—</span>
+          )}
+        </TableCell>
+        <TableCell className="max-sm:p-0">{status}</TableCell>
         {/* Clicks on edit/delete (and their portaled dialogs) bubble here
             through the React tree; stop them so they don't open the preview. */}
         <TableCell
-          className="flex justify-end space-x-2"
+          className="flex justify-end space-x-2 max-sm:p-0"
           onClick={(e) => e.stopPropagation()}
         >
           <TodosTableActions todo={todo} />
@@ -104,6 +120,20 @@ const TodoRow = ({ todo }: { todo: ITodo }) => {
                 timeStyle: "short",
               })}
             </span>
+            {todo.dueDate && (
+              <span
+                className={cn(
+                  "flex items-center gap-2 text-xs",
+                  overdue
+                    ? "font-medium text-destructive"
+                    : "text-muted-foreground",
+                )}
+              >
+                <CalendarClock className="size-4" />
+                Due {formatDueDate(todo.dueDate)}
+                {overdue && " · Overdue"}
+              </span>
+            )}
           </DialogFooter>
         </DialogContent>
       </Dialog>

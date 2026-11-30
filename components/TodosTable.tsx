@@ -11,26 +11,28 @@ import {
 import { ITodo } from "@/types";
 import TodoRow from "./TodoRow";
 
-const TodosTabel = ({ todos }: { todos: ITodo[] }) => {
+// Below `sm` the table is restyled with CSS into a stack of cards (see TodoRow).
+const TodosTable = ({ todos }: { todos: ITodo[] }) => {
   return (
-    <Table>
+    <Table className="max-sm:block">
       <TableCaption>A list of your todos.</TableCaption>
-      <TableHeader>
+      <TableHeader className="max-sm:hidden">
         <TableRow>
           <TableHead>Title</TableHead>
           <TableHead>Body</TableHead>
+          <TableHead>Due</TableHead>
           <TableHead>Completed</TableHead>
           <TableHead className="text-right">Actions</TableHead>
         </TableRow>
       </TableHeader>
-      <TableBody>
+      <TableBody className="max-sm:flex max-sm:flex-col max-sm:gap-3">
         {todos.map((todo) => (
           <TodoRow key={todo.id} todo={todo} />
         ))}
       </TableBody>
-      <TableFooter>
-        <TableRow>
-          <TableCell colSpan={3}>Total</TableCell>
+      <TableFooter className="max-sm:mt-3 max-sm:block max-sm:rounded-lg">
+        <TableRow className="max-sm:flex max-sm:justify-between">
+          <TableCell colSpan={4}>Total</TableCell>
           <TableCell className="text-right">{todos.length}</TableCell>
         </TableRow>
       </TableFooter>
@@ -38,4 +40,4 @@ const TodosTabel = ({ todos }: { todos: ITodo[] }) => {
   );
 };
 
-export default TodosTabel;
+export default TodosTable;
