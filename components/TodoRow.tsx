@@ -6,10 +6,12 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
+import { CalendarDays, Circle, CircleCheck } from "lucide-react";
 import { ITodo } from "@/types";
 import TodosTableActions from "./TodosTableActions";
 
@@ -66,19 +68,43 @@ const TodoRow = ({ todo }: { todo: ITodo }) => {
       </TableRow>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="sm:max-w-lg">
-          <DialogHeader>
-            <DialogTitle className="pr-6 leading-snug wrap-break-word">
+        <DialogContent className="gap-5 sm:max-w-lg">
+          <DialogHeader className="gap-3 pr-8">
+            <Badge variant={todo.completed ? "default" : "secondary"}>
+              {todo.completed ? (
+                <CircleCheck data-icon="inline-start" />
+              ) : (
+                <Circle data-icon="inline-start" />
+              )}
+              {todo.completed ? "Completed" : "Uncompleted"}
+            </Badge>
+            <DialogTitle className="text-xl font-semibold leading-snug wrap-break-word">
               {todo.title}
             </DialogTitle>
-            <DialogDescription>
-              Created {todo.createdAt.toLocaleString()}
-            </DialogDescription>
           </DialogHeader>
-          <p className="whitespace-pre-wrap wrap-break-word">
-            {body || noDescription}
-          </p>
-          {status}
+
+          <div className="flex flex-col gap-2">
+            <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+              Description
+            </h3>
+            <DialogDescription
+              render={<div />}
+              className="max-h-64 overflow-y-auto rounded-lg bg-muted/50 p-3 leading-relaxed text-foreground whitespace-pre-wrap wrap-break-word"
+            >
+              {body || noDescription}
+            </DialogDescription>
+          </div>
+
+          <DialogFooter>
+            <span className="flex items-center gap-2 text-xs text-muted-foreground sm:mr-auto">
+              <CalendarDays className="size-4" />
+              Created{" "}
+              {todo.createdAt.toLocaleString(undefined, {
+                dateStyle: "medium",
+                timeStyle: "short",
+              })}
+            </span>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
     </>
