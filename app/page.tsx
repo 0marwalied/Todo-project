@@ -26,9 +26,7 @@ async function Todos() {
       ) : (
         sections.map((section) => (
           <section key={section.title} className="flex flex-col gap-4">
-            <h2 className="text-xl font-semibold">
-              {section.title} ({section.todos.length})
-            </h2>
+            <h2 className="text-xl font-semibold">{section.title}</h2>
             {section.todos.length ? (
               <TodosTabel todos={section.todos} />
             ) : (
