@@ -4,7 +4,6 @@ interface ITodo {
   title: string;
   body?: string | null;
   completed?: boolean;
-  dueDate?: Date | null;
   createdAt: Date;
 }
 

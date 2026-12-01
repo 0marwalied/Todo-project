@@ -13,8 +13,6 @@ export const todoFormSchema = z.object({
     .string()
     .max(BODY_MAX, `Body must be at most ${BODY_MAX} characters.`)
     .optional(),
-  // "YYYY-MM-DD" from <input type="date">; "" means no due date.
-  dueDate: z.union([z.iso.date(), z.literal("")]).optional(),
   completed: z.boolean().optional(),
 });
 

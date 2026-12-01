@@ -19,10 +19,6 @@ async function main() {
       title: faker.lorem.sentence({ min: 1, max: 3 }),
       body: faker.lorem.paragraph({ min: 1, max: 3 }).slice(0, BODY_MAX),
       completed: faker.datatype.boolean(),
-      // Due dates are stored as UTC midnight, same as the app's date picker.
-      dueDate: faker.datatype.boolean()
-        ? new Date(faker.date.soon({ days: 14 }).toISOString().slice(0, 10))
-        : null,
     })),
   });
 }

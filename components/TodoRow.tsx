@@ -11,17 +11,13 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
-import { CalendarClock, CalendarDays, Circle, CircleCheck } from "lucide-react";
-import { cn, formatDueDate, isOverdue } from "@/lib/utils";
+import { CalendarDays, Circle, CircleCheck } from "lucide-react";
 import { ITodo } from "@/types";
 import TodosTableActions from "./TodosTableActions";
 
 const TodoRow = ({ todo }: { todo: ITodo }) => {
   const [open, setOpen] = useState(false);
   const body = todo.body?.trim();
-  // ponytail: the server (UTC) and the browser can disagree on "today" near
-  // midnight, giving one hydration warning then. Compute after mount if it matters.
-  const overdue = !todo.completed && !!todo.dueDate && isOverdue(todo.dueDate);
   const noDescription = (
     <span className="text-muted-foreground italic">No description</span>
   );
@@ -59,17 +55,6 @@ const TodoRow = ({ todo }: { todo: ITodo }) => {
             </p>
           ) : (
             noDescription
-          )}
-        </TableCell>
-        <TableCell className={cn("max-sm:p-0", !todo.dueDate && "max-sm:hidden")}>
-          {todo.dueDate ? (
-            <span className={cn(overdue && "font-medium text-destructive")}>
-              <span className="sm:hidden">Due </span>
-              {formatDueDate(todo.dueDate)}
-              {overdue && <span className="sr-only"> (overdue)</span>}
-            </span>
-          ) : (
-            <span className="text-muted-foreground">—</span>
           )}
         </TableCell>
         <TableCell className="max-sm:p-0">{status}</TableCell>
@@ -120,20 +105,6 @@ const TodoRow = ({ todo }: { todo: ITodo }) => {
                 timeStyle: "short",
               })}
             </span>
-            {todo.dueDate && (
-              <span
-                className={cn(
-                  "flex items-center gap-2 text-xs",
-                  overdue
-                    ? "font-medium text-destructive"
-                    : "text-muted-foreground",
-                )}
-              >
-                <CalendarClock className="size-4" />
-                Due {formatDueDate(todo.dueDate)}
-                {overdue && " · Overdue"}
-              </span>
-            )}
           </DialogFooter>
         </DialogContent>
       </Dialog>

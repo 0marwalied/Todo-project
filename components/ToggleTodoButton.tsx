@@ -5,7 +5,6 @@ import { Check, Undo2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { updateTodo } from "@/actions/todos.actions";
-import { toDateInput } from "@/lib/utils";
 import { ITodo } from "@/types";
 import Spinner from "./Spinner";
 
@@ -22,7 +21,6 @@ const ToggleTodoButton = ({ todo }: { todo: ITodo }) => {
       await updateTodo(todo.id, {
         title: todo.title,
         body: todo.body ?? undefined,
-        dueDate: toDateInput(todo.dueDate),
         completed,
       });
       toast.success(

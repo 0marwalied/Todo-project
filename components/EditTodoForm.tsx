@@ -37,14 +37,12 @@ import {
 } from "@/schema";
 import { Button } from "@/components/ui/button";
 import { Pen } from "lucide-react";
-import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Controller, useForm } from "react-hook-form";
 import React from "react";
 import { updateTodo } from "@/actions/todos.actions";
 import Spinner from "./Spinner";
 import { ITodo } from "@/types";
-import { toDateInput } from "@/lib/utils";
 
 const EditTodoForm = ({ todo }: { todo: ITodo }) => {
   const [open, setOpen] = React.useState<boolean>(false);
@@ -54,7 +52,6 @@ const EditTodoForm = ({ todo }: { todo: ITodo }) => {
     values: {
       title: todo.title,
       body: todo.body as string,
-      dueDate: toDateInput(todo.dueDate),
       completed: todo.completed,
     },
   });
@@ -154,26 +151,6 @@ const EditTodoForm = ({ todo }: { todo: ITodo }) => {
                         <FieldDescription>
                           Any extra details about the task.
                         </FieldDescription>
-                        {fieldState.invalid && (
-                          <FieldError errors={[fieldState.error]} />
-                        )}
-                      </Field>
-                    )}
-                  />
-                  <Controller
-                    name="dueDate"
-                    control={form.control}
-                    render={({ field, fieldState }) => (
-                      <Field data-invalid={fieldState.invalid}>
-                        <FieldLabel htmlFor="todo-form-due-date">
-                          Due date (optional)
-                        </FieldLabel>
-                        <Input
-                          {...field}
-                          type="date"
-                          id="todo-form-due-date"
-                          aria-invalid={fieldState.invalid}
-                        />
                         {fieldState.invalid && (
                           <FieldError errors={[fieldState.error]} />
                         )}

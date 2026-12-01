@@ -30,15 +30,9 @@ const getTodos = async () => {
   return getTodosByUserId(userId);
 };
 
-// Due dates are stored as UTC midnight of the picked day; "" clears it.
-const toDbValues = ({ dueDate, ...rest }: TodoFormValues) => ({
-  ...rest,
-  dueDate: dueDate ? new Date(dueDate) : null,
-});
-
 const createTodo = async (values: TodoFormValues) => {
   const userId = await requireUserId();
-  const data = toDbValues(todoFormSchema.parse(values));
+  const data = todoFormSchema.parse(values);
   // userId comes from the session, never from the client.
   await prisma.todo.create({ data: { ...data, userId } });
   updateTag(todosTag(userId));
@@ -46,7 +40,7 @@ const createTodo = async (values: TodoFormValues) => {
 
 const updateTodo = async (id: string, values: TodoFormValues) => {
   const userId = await requireUserId();
-  const data = toDbValues(todoFormSchema.parse(values));
+  const data = todoFormSchema.parse(values);
   // Matching userId too means a user can only edit their own todos.
   await prisma.todo.update({ where: { id, userId }, data });
   updateTag(todosTag(userId));
