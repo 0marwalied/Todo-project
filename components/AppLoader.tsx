@@ -1,11 +1,14 @@
 import { useId } from "react";
 import { cn } from "@/lib/utils";
 
-// The app icon (copied from app/icon.svg, inline so CSS can animate it) with
-// its check mark drawing itself on a loop. Decorative: callers label the state.
+// The app icon's shape (from app/icon.svg) with its check mark drawing itself
+// on a loop. Monochrome so it follows the theme: the circle is the current
+// text color and the check is cut out of it, showing whatever is behind. On
+// the page that's black-on-white / white-on-black; in a button it matches the
+// button. Decorative: callers label the loading state.
 const AppLoader = ({ className }: { className?: string }) => {
-  // Unique per instance so two spinners on screen never share a gradient id.
-  const gradientId = useId();
+  // Unique per instance so two loaders on screen never share a mask id.
+  const maskId = useId();
 
   return (
     <svg
@@ -13,24 +16,27 @@ const AppLoader = ({ className }: { className?: string }) => {
       className={cn("size-5 shrink-0", className)}
       aria-hidden="true"
     >
-      <defs>
-        <linearGradient id={gradientId} x1="0.75" y1="0" x2="0.25" y2="1">
-          <stop offset="0" stopColor="#4f5bd5" />
-          <stop offset="1" stopColor="#ec5a92" />
-        </linearGradient>
-      </defs>
-      <circle cx="32" cy="32" r="32" fill={`url(#${gradientId})`} />
-      {/* pathLength=1 lets the keyframes use 0..1 offsets whatever the path size. */}
-      <path
-        d="M19 33l9 9 17-18"
-        pathLength={1}
-        strokeDasharray={1}
-        fill="none"
-        stroke="#fff"
-        strokeWidth="7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="animate-draw-check motion-reduce:animate-none"
+      <mask id={maskId}>
+        <rect width="64" height="64" fill="#fff" />
+        {/* pathLength=1 lets the keyframes use 0..1 offsets whatever the path size. */}
+        <path
+          d="M19 33l9 9 17-18"
+          pathLength={1}
+          strokeDasharray={1}
+          fill="none"
+          stroke="#000"
+          strokeWidth="7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="animate-draw-check motion-reduce:animate-none"
+        />
+      </mask>
+      <circle
+        cx="32"
+        cy="32"
+        r="32"
+        fill="currentColor"
+        mask={`url(#${maskId})`}
       />
     </svg>
   );
