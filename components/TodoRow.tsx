@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { TableCell, TableRow } from "@/components/ui/table";
 import {
   Dialog,
@@ -15,8 +15,14 @@ import { CalendarDays, Circle, CircleCheck } from "lucide-react";
 import { ITodo } from "@/types";
 import TodosTableActions from "./TodosTableActions";
 
+// false on the server and during hydration, true afterwards.
+const noopSubscribe = () => () => {};
+const useHydrated = () =>
+  useSyncExternalStore(noopSubscribe, () => true, () => false);
+
 const TodoRow = ({ todo }: { todo: ITodo }) => {
   const [open, setOpen] = useState(false);
+  const hydrated = useHydrated();
   const body = todo.body?.trim();
   const noDescription = (
     <span className="text-muted-foreground italic">No description</span>
@@ -56,6 +62,17 @@ const TodoRow = ({ todo }: { todo: ITodo }) => {
           ) : (
             noDescription
           )}
+        </TableCell>
+        <TableCell className="text-muted-foreground max-sm:p-0 max-sm:text-xs">
+          <time dateTime={todo.createdAt.toISOString()}>
+            <span className="sm:hidden">Created </span>
+            {todo.createdAt.toLocaleDateString("en-US", {
+              dateStyle: "medium",
+              // The server only knows UTC; switch to the viewer's time zone
+              // after hydration so both renders match first.
+              timeZone: hydrated ? undefined : "UTC",
+            })}
+          </time>
         </TableCell>
         <TableCell className="max-sm:p-0">{status}</TableCell>
         {/* Clicks on edit/delete (and their portaled dialogs) bubble here

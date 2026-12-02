@@ -18,6 +18,7 @@ const TodosTable = ({ todos }: { todos: ITodo[] }) => {
         <TableRow>
           <TableHead>Title</TableHead>
           <TableHead>Body</TableHead>
+          <TableHead>Created</TableHead>
           <TableHead>Completed</TableHead>
           <TableHead className="text-right">Actions</TableHead>
         </TableRow>
@@ -29,7 +30,7 @@ const TodosTable = ({ todos }: { todos: ITodo[] }) => {
       </TableBody>
       <TableFooter className="max-sm:mt-3 max-sm:block max-sm:rounded-lg">
         <TableRow className="max-sm:flex max-sm:justify-between">
-          <TableCell colSpan={3}>Total</TableCell>
+          <TableCell colSpan={4}>Total</TableCell>
           <TableCell className="text-right">{todos.length}</TableCell>
         </TableRow>
       </TableFooter>
