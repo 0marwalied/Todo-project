@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { ITodo } from "@/types";
 import AddTodoForm from "./AddTodoForm";
@@ -17,7 +18,11 @@ const TodoList = ({ todos }: { todos: ITodo[] }) => {
     : todos;
   const sections = [
     { title: "Uncompleted", todos: matches.filter((t) => !t.completed) },
-    { title: "Completed", todos: matches.filter((t) => t.completed) },
+    {
+      title: "Completed",
+      todos: matches.filter((t) => t.completed),
+      collapsible: true,
+    },
   ];
 
   return (
@@ -43,20 +48,42 @@ const TodoList = ({ todos }: { todos: ITodo[] }) => {
           No todos yet. Create one!
         </p>
       ) : (
-        sections.map((section) => (
-          <section key={section.title} className="flex flex-col gap-4">
+        sections.map((section) => {
+          const heading = (
             <h2 className="text-xl font-semibold">{section.title}</h2>
-            {section.todos.length ? (
-              <TodosTable todos={section.todos} />
-            ) : (
-              <p className="text-center text-muted-foreground">
-                {q
-                  ? `No ${section.title.toLowerCase()} todos match your search.`
-                  : `No ${section.title.toLowerCase()} todos.`}
-              </p>
-            )}
-          </section>
-        ))
+          );
+          const content = section.todos.length ? (
+            <TodosTable todos={section.todos} />
+          ) : (
+            <p className="text-center text-muted-foreground">
+              {q
+                ? `No ${section.title.toLowerCase()} todos match your search.`
+                : `No ${section.title.toLowerCase()} todos.`}
+            </p>
+          );
+
+          return section.collapsible ? (
+            // Native <details>: collapsed by default, toggles without JS.
+            // Forced open while searching so matches aren't hidden; React
+            // only touches `open` when it changes, so manual toggles stick.
+            <details
+              key={section.title}
+              open={q ? true : undefined}
+              className="group"
+            >
+              <summary className="flex w-fit cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
+                <ChevronRight className="size-5 transition-transform group-open:rotate-90" />
+                {heading}
+              </summary>
+              <div className="mt-4">{content}</div>
+            </details>
+          ) : (
+            <section key={section.title} className="flex flex-col gap-4">
+              {heading}
+              {content}
+            </section>
+          );
+        })
       )}
     </>
   );
