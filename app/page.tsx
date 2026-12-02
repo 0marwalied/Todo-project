@@ -17,8 +17,15 @@ async function Todos() {
 
 export default function Home() {
   return (
-    <main className="flex flex-col items-center justify-center space-y-2 p-2 w-full">
-      <Suspense fallback={<Spinner />}>
+    <main className="flex flex-1 flex-col items-center space-y-2 p-2 w-full">
+      <Suspense
+        fallback={
+          // flex-1 fills the space under the header, so the spinner sits mid-screen.
+          <div className="flex flex-1 items-center justify-center">
+            <Spinner />
+          </div>
+        }
+      >
         <Todos />
       </Suspense>
     </main>
