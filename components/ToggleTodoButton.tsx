@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { updateTodo } from "@/actions/todos.actions";
 import { ITodo } from "@/types";
-import Spinner from "./Spinner";
+import AppLoader from "./AppLoader";
 
 const ToggleTodoButton = ({ todo }: { todo: ITodo }) => {
   const [isLoading, setIsLoading] = useState(false);
@@ -43,7 +43,7 @@ const ToggleTodoButton = ({ todo }: { todo: ITodo }) => {
       disabled={isLoading}
     >
       {isLoading ? (
-        <Spinner />
+        <AppLoader />
       ) : completed ? (
         <Check size={16} />
       ) : (

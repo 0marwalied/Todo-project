@@ -41,7 +41,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Controller, useForm } from "react-hook-form";
 import React from "react";
 import { createTodo } from "@/actions/todos.actions";
-import Spinner from "./Spinner";
+import AppLoader from "./AppLoader";
 
 const AddTodoForm = () => {
   const [open, setOpen] = React.useState<boolean>(false);
@@ -189,7 +189,7 @@ const AddTodoForm = () => {
                 <Button type="submit" form="todo-form">
                   {isLoading ? (
                     <>
-                      <Spinner /> Submitting...
+                      <AppLoader /> Submitting...
                     </>
                   ) : (
                     "Submit"

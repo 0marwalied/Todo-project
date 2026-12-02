@@ -21,8 +21,9 @@ export default function Home() {
       <Suspense
         fallback={
           // flex-1 fills the space under the header, so the spinner sits mid-screen.
-          <div className="flex flex-1 items-center justify-center">
-            <AppLoader />
+          <div role="status" className="flex flex-1 items-center justify-center">
+            <AppLoader className="size-16" />
+            <span className="sr-only">Loading…</span>
           </div>
         }
       >

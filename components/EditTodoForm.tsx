@@ -41,7 +41,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Controller, useForm } from "react-hook-form";
 import React from "react";
 import { updateTodo } from "@/actions/todos.actions";
-import Spinner from "./Spinner";
+import AppLoader from "./AppLoader";
 import { ITodo } from "@/types";
 
 const EditTodoForm = ({ todo }: { todo: ITodo }) => {
@@ -189,7 +189,7 @@ const EditTodoForm = ({ todo }: { todo: ITodo }) => {
                 <Button type="submit" form="todo-form">
                   {isLoading ? (
                     <>
-                      <Spinner /> Saving...
+                      <AppLoader /> Saving...
                     </>
                   ) : (
                     "Save"

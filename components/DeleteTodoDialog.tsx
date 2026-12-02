@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/dialog";
 import { deleteTodo } from "@/actions/todos.actions";
 import { ITodo } from "@/types";
-import Spinner from "./Spinner";
+import AppLoader from "./AppLoader";
 
 const DeleteTodoDialog = ({ todo }: { todo: ITodo }) => {
   const [open, setOpen] = useState(false);
@@ -61,7 +61,7 @@ const DeleteTodoDialog = ({ todo }: { todo: ITodo }) => {
             onClick={handleDelete}
             disabled={isLoading}
           >
-            {isLoading ? <Spinner /> : "Delete"}
+            {isLoading ? <AppLoader /> : "Delete"}
           </Button>
         </DialogFooter>
       </DialogContent>
