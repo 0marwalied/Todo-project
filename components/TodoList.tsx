@@ -49,6 +49,10 @@ const TodoList = ({ todos }: { todos: ITodo[] }) => {
         </p>
       ) : (
         sections.map((section) => {
+          // Completed only appears once at least one todo is completed.
+          if (section.collapsible && !todos.some((t) => t.completed)) {
+            return null;
+          }
           const heading = (
             <h2 className="text-xl font-semibold">{section.title}</h2>
           );
