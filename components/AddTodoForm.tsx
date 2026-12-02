@@ -189,7 +189,8 @@ const AddTodoForm = () => {
                 <Button type="submit" form="todo-form">
                   {isLoading ? (
                     <>
-                      <AppLoader /> Submitting...
+                      <AppLoader />
+                      <span className="sr-only">Submitting…</span>
                     </>
                   ) : (
                     "Submit"

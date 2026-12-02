@@ -189,7 +189,8 @@ const EditTodoForm = ({ todo }: { todo: ITodo }) => {
                 <Button type="submit" form="todo-form">
                   {isLoading ? (
                     <>
-                      <AppLoader /> Saving...
+                      <AppLoader />
+                      <span className="sr-only">Saving…</span>
                     </>
                   ) : (
                     "Save"
