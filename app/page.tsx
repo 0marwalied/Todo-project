@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { auth } from "@clerk/nextjs/server";
 import { getTodos } from "@/actions/todos.actions";
 import TodoList from "@/components/TodoList";
-import Spinner from "@/components/Spinner";
+import AppLoader from "@/components/AppLoader";
 
 // Reads request data (auth headers), so it must render inside <Suspense>.
 async function Todos() {
@@ -22,7 +22,7 @@ export default function Home() {
         fallback={
           // flex-1 fills the space under the header, so the spinner sits mid-screen.
           <div className="flex flex-1 items-center justify-center">
-            <Spinner />
+            <AppLoader />
           </div>
         }
       >

@@ -127,3 +127,20 @@
     @apply font-sans;
   }
 }
+/* Page loader: the app icon's check mark draws in, holds, then clears. */
+@theme {
+  --animate-draw-check: draw-check 1.6s ease-in-out infinite;
+
+  @keyframes draw-check {
+    0% {
+      stroke-dashoffset: 1;
+    }
+    45%,
+    70% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: -1;
+    }
+  }
+}
